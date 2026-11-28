@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Interface.xsd">
+    <Windows>
+        <Button name="LiveEventLedgerEventComboBoxSelectedButton" inherits="EA_Button_DefaultResizableSmallComboBoxSelected" font="font_default_text_small" textalign="leftcenter">
+            <Size><AbsPoint x="336" y="28" /></Size>
+            <OverlayOffset x="310" y="0" />
+        </Button>
+        <Button name="LiveEventLedgerEventComboBoxMenuItemButton" inherits="EA_Button_DefaultMenuButtonSmall" font="font_default_text_small" textalign="leftcenter">
+            <Size><AbsPoint x="331" y="28" /></Size>
+        </Button>
+
+        <Window name="LiveEventLedgerIconWindow" inherits="EA_Window_HUDMenuButton" handleinput="true" layer="default" popable="true" movable="true" savesettings="true" show="false">
+            <Anchors>
+                <Anchor point="center" relativePoint="center" relativeTo="Root">
+                    <AbsPoint x="0" y="0" />
+                </Anchor>
+            </Anchors>
+            <EventHandlers>
+                <EventHandler event="OnInitialize" function="LiveEventLedger.LiveEventLedger_OnIconInitialize" />
+                <EventHandler event="OnLButtonDown" function="LiveEventLedger.LiveEventLedger_OnIconLButtonDown" />
+                <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnIconLButtonUp" />
+                <EventHandler event="OnRButtonUp" function="LiveEventLedger.LiveEventLedger_OnIconRButtonUp" />
+                <EventHandler event="OnMouseOver" function="LiveEventLedger.LiveEventLedger_OnIconMouseOver" />
+                <EventHandler event="OnMouseOverEnd" function="LiveEventLedger.LiveEventLedger_OnIconMouseOverEnd" />
+            </EventHandlers>
+            <Windows>
+                <DynamicImage name="$parentImage" inherits="EA_Image_HUDMenuButton" slice="Tome-Button-NEW-ENTRIES" />
+                <Button name="$parentButton" inherits="EA_Button_HUDMenuButton">
+                    <Anchors>
+                        <Anchor point="center" relativePoint="center" relativeTo="$parent">
+                            <AbsPoint x="0" y="0" />
+                        </Anchor>
+                    </Anchors>
+                    <TexSlices>
+                        <NormalHighlit id="Tome-Button-Highlighted" />
+                        <Pressed id="Tome-Button-Selected-NEW-ENTRIES" />
+                        <PressedHighlit id="Tome-Button-Highlighted" />
+                    </TexSlices>
+                </Button>
+            </Windows>
+        </Window>
+
+        <Window name="LiveEventLedgerWindow" inherits="EA_Window_Default" handleinput="true" movable="true" savesettings="true" layer="secondary" show="false">
+            <Size><AbsPoint x="720" y="480" /></Size>
+            <Anchors>
+                <Anchor point="center" relativePoint="center" relativeTo="Root">
+                    <AbsPoint x="0" y="-24" />
+                </Anchor>
+            </Anchors>
+            <EventHandlers>
+                <EventHandler event="OnInitialize" function="LiveEventLedger.LiveEventLedger_OnWindowInitialize" />
+                <EventHandler event="OnShown" function="LiveEventLedger.LiveEventLedger_OnWindowShown" />
+                <EventHandler event="OnKeyEscape" function="LiveEventLedger.LiveEventLedger_Hide" />
+            </EventHandlers>
+            <Windows>
+                <Window name="$parentBackground" inherits="EA_Window_DefaultBackgroundFrame" />
+                <Window name="$parentTitleBar" inherits="EA_TitleBar_Default" />
+                <Button name="$parentClose" inherits="EA_Button_DefaultWindowClose">
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_Hide" />
+                    </EventHandlers>
+                </Button>
+
+                <Label name="$parentStatus" font="font_default_text_small" textalign="right" wordwrap="false" mouseovertext="false">
+                    <Size><AbsPoint x="240" y="22" /></Size>
+                    <Anchors><Anchor point="topright" relativeTo="$parentBackground" relativePoint="topright"><AbsPoint x="-20" y="18" /></Anchor></Anchors>
+                    <Color r="155" g="155" b="145" />
+                </Label>
+
+                <Label name="$parentEventLabel" font="font_default_text_small" textalign="left" wordwrap="false" mouseovertext="false">
+                    <Size><AbsPoint x="48" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="20" y="48" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                </Label>
+                <ComboBox name="$parentEventComboBox" inherits="EA_ComboBox_DefaultResizableSmall" selectedbutton="LiveEventLedgerEventComboBoxSelectedButton" menuitembutton="LiveEventLedgerEventComboBoxMenuItemButton">
+                    <Size><AbsPoint x="336" y="28" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="72" y="44" /></Anchor></Anchors>
+                    <EventHandlers>
+                        <EventHandler event="OnSelChanged" function="LiveEventLedger.LiveEventLedger_OnEventComboBoxSelChanged" />
+                    </EventHandlers>
+                </ComboBox>
+                <Button name="$parentIncludeEndedCheckBox" inherits="EA_Button_DefaultCheckBox" handleinput="true">
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="420" y="47" /></Anchor></Anchors>
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnIncludeEndedChanged" />
+                        <EventHandler event="OnMouseOver" function="LiveEventLedger.LiveEventLedger_OnIncludeEndedMouseOver" />
+                        <EventHandler event="OnMouseOverEnd" function="LiveEventLedger.LiveEventLedger_OnIncludeEndedMouseOverEnd" />
+                    </EventHandlers>
+                </Button>
+                <Label name="$parentOpenTomeLabel" font="font_default_text_small" textalign="right" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="96" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="509" y="48" /></Anchor></Anchors>
+                    <Color r="255" g="218" b="73" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OpenTomeLabel" />
+                        <EventHandler event="OnMouseOver" function="LiveEventLedger.LiveEventLedger_OnOpenTomeMouseOver" />
+                        <EventHandler event="OnMouseOverEnd" function="LiveEventLedger.LiveEventLedger_OnOpenTomeMouseOverEnd" />
+                    </EventHandlers>
+                </Label>
+                <Label name="$parentActionSeparator" font="font_default_text_small" textalign="center" wordwrap="false" mouseovertext="false">
+                    <Size><AbsPoint x="12" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="613" y="48" /></Anchor></Anchors>
+                    <Color r="125" g="115" b="100" />
+                </Label>
+                <Label name="$parentRefreshLabel" font="font_default_text_small" textalign="left" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="72" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="631" y="48" /></Anchor></Anchors>
+                    <Color r="255" g="218" b="73" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_RefreshLabel" />
+                        <EventHandler event="OnMouseOver" function="LiveEventLedger.LiveEventLedger_OnRefreshMouseOver" />
+                        <EventHandler event="OnMouseOverEnd" function="LiveEventLedger.LiveEventLedger_OnRefreshMouseOverEnd" />
+                    </EventHandlers>
+                </Label>
+
+                <FullResizeImage name="$parentHeaderTint" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="background">
+                    <Size><AbsPoint x="680" y="26" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="20" y="87" /></Anchor></Anchors>
+                    <TintColor r="56" g="42" b="22" a="180" />
+                </FullResizeImage>
+                <Label name="$parentCareerRankHeader" font="font_default_text_small" textalign="right" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="32" y="20" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentHeaderTint" relativePoint="topleft"><AbsPoint x="32" y="4" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnCareerRankSortHeader" />
+                    </EventHandlers>
+                </Label>
+                <Label name="$parentNameHeader" font="font_default_text_small" textalign="left" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="124" y="20" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentHeaderTint" relativePoint="topleft"><AbsPoint x="78" y="4" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnNameSortHeader" />
+                    </EventHandlers>
+                </Label>
+                <Label name="$parentBasicHeader" font="font_default_text_small" textalign="center" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="48" y="20" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentHeaderTint" relativePoint="topleft"><AbsPoint x="308" y="4" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnScoreSortHeader" />
+                    </EventHandlers>
+                </Label>
+                <Label name="$parentAdvancedHeader" font="font_default_text_small" textalign="center" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="80" y="20" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentHeaderTint" relativePoint="topleft"><AbsPoint x="388" y="4" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnScoreSortHeader" />
+                    </EventHandlers>
+                </Label>
+                <Label name="$parentValueHeader" font="font_default_text_small" textalign="right" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="120" y="20" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentHeaderTint" relativePoint="topleft"><AbsPoint x="520" y="4" /></Anchor></Anchors>
+                    <Color r="235" g="205" b="145" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OnScoreSortHeader" />
+                    </EventHandlers>
+                </Label>
+
+                <ListBox name="$parentList" scrollbar="EA_ScrollBar_DefaultVerticalChain" rowdef="LiveEventLedgerWindowRowTemplate" visiblerows="10" rowspacing="0" rowcount="-1">
+                    <Size><AbsPoint x="680" y="280" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="20" y="125" /></Anchor></Anchors>
+                    <ListData table="LiveEventLedger.uiRows" populationfunction="LiveEventLedger.LiveEventLedger_UpdateListRow">
+                        <ListColumns>
+                            <ListColumn windowname="CareerIcon" variable="careerIconText" format="wstring" />
+                            <ListColumn windowname="CareerRank" variable="careerRankText" format="wstring" />
+                            <ListColumn windowname="Name" variable="nameText" format="wstring" />
+                            <ListColumn windowname="Value" variable="valueText" format="wstring" />
+                        </ListColumns>
+                    </ListData>
+                </ListBox>
+
+                <FullResizeImage name="$parentFooterTint" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="background">
+                    <Size><AbsPoint x="680" y="26" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="20" y="406" /></Anchor></Anchors>
+                    <TintColor r="18" g="18" b="16" a="150" />
+                </FullResizeImage>
+                <Label name="$parentFooter" font="font_default_text_small" textalign="left" wordwrap="false" mouseovertext="false" handleinput="true">
+                    <Size><AbsPoint x="660" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentFooterTint" relativePoint="topleft"><AbsPoint x="10" y="4" /></Anchor></Anchors>
+                    <Color r="205" g="170" b="75" />
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_OpenTomeLabel" />
+                    </EventHandlers>
+                </Label>
+            </Windows>
+        </Window>
+
+        <Window name="LiveEventLedgerRemoveConfirmWindow" inherits="EA_Window_Default" handleinput="true" movable="true" layer="popup" savesettings="false" show="false">
+            <Size><AbsPoint x="420" y="190" /></Size>
+            <Anchors>
+                <Anchor point="center" relativePoint="center" relativeTo="Root">
+                    <AbsPoint x="0" y="-80" />
+                </Anchor>
+            </Anchors>
+            <EventHandlers>
+                <EventHandler event="OnInitialize" function="LiveEventLedger.LiveEventLedger_OnRemoveConfirmInitialize" />
+                <EventHandler event="OnKeyEscape" function="LiveEventLedger.LiveEventLedger_HideRemoveConfirm" />
+            </EventHandlers>
+            <Windows>
+                <Window name="$parentBackground" inherits="EA_Window_DefaultBackgroundFrame" />
+                <Window name="$parentTitleBar" inherits="EA_TitleBar_Default" />
+                <Button name="$parentClose" inherits="EA_Button_DefaultWindowClose">
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_HideRemoveConfirm" />
+                    </EventHandlers>
+                </Button>
+                <Label name="$parentMessage" font="font_default_text_small" textalign="left" wordwrap="true" mouseovertext="false">
+                    <Size><AbsPoint x="372" y="70" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBackground" relativePoint="topleft"><AbsPoint x="24" y="50" /></Anchor></Anchors>
+                    <Color r="230" g="230" b="220" />
+                </Label>
+                <Button name="$parentConfirmButton" inherits="EA_Button_DefaultResizeable" textalign="center" handleinput="true">
+                    <Size><AbsPoint x="110" y="34" /></Size>
+                    <Anchors><Anchor point="bottomright" relativeTo="$parentBackground" relativePoint="bottomright"><AbsPoint x="-142" y="-22" /></Anchor></Anchors>
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_ConfirmRemoveTrackedCharacter" />
+                    </EventHandlers>
+                </Button>
+                <Button name="$parentCancelButton" inherits="EA_Button_DefaultResizeable" textalign="center" handleinput="true">
+                    <Size><AbsPoint x="110" y="34" /></Size>
+                    <Anchors><Anchor point="bottomright" relativeTo="$parentBackground" relativePoint="bottomright"><AbsPoint x="-24" y="-22" /></Anchor></Anchors>
+                    <EventHandlers>
+                        <EventHandler event="OnLButtonUp" function="LiveEventLedger.LiveEventLedger_HideRemoveConfirm" />
+                    </EventHandlers>
+                </Button>
+            </Windows>
+        </Window>
+
+        <Button name="LiveEventLedgerWindowRowTemplate" inherits="EA_Button_ResizeIconFrame_NoNormalImage" drawchildrenfirst="true" handleinput="true">
+            <Size><AbsPoint x="660" y="26" /></Size>
+            <EventHandlers>
+                <EventHandler event="OnShown" function="LiveEventLedger.LiveEventLedger_OnListRowShown" />
+                <EventHandler event="OnRButtonUp" function="LiveEventLedger.LiveEventLedger_OnListRowRButtonUp" />
+            </EventHandlers>
+            <Windows>
+                <Label name="$parentCareerIcon" inherits="EA_Label_DefaultText_Small" font="font_default_text_small" textalign="center" wordwrap="false" handleinput="false">
+                    <Size><AbsPoint x="28" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft"><AbsPoint x="6" y="3" /></Anchor></Anchors>
+                    <Color r="245" g="245" b="245" />
+                </Label>
+                <Label name="$parentCareerRank" inherits="EA_Label_DefaultText_Small" font="font_default_text_small" textalign="right" wordwrap="false" handleinput="false">
+                    <Size><AbsPoint x="32" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft"><AbsPoint x="32" y="3" /></Anchor></Anchors>
+                    <Color r="210" g="210" b="210" />
+                </Label>
+                <Label name="$parentName" inherits="EA_Label_DefaultText_Small" font="font_default_text_small" textalign="left" wordwrap="false" handleinput="false">
+                    <Size><AbsPoint x="124" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft"><AbsPoint x="78" y="3" /></Anchor></Anchors>
+                    <Color r="245" g="245" b="245" />
+                </Label>
+                <FullResizeImage name="$parentBarBack" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="background">
+                    <Size><AbsPoint x="290" y="10" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft"><AbsPoint x="235" y="8" /></Anchor></Anchors>
+                    <TintColor r="35" g="70" b="76" a="1" />
+                </FullResizeImage>
+                <FullResizeImage name="$parentBarFill" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="secondary">
+                    <Size><AbsPoint x="1" y="10" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBarBack" relativePoint="topleft" /></Anchors>
+                    <TintColor r="48" g="198" b="206" a="1" />
+                </FullResizeImage>
+                <FullResizeImage name="$parentBasicMarker" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="overlay">
+                    <Size><AbsPoint x="2" y="14" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBarBack" relativePoint="topleft"><AbsPoint x="97" y="-2" /></Anchor></Anchors>
+                    <TintColor r="165" g="155" b="120" a="1" />
+                </FullResizeImage>
+                <FullResizeImage name="$parentAdvancedMarker" inherits="EA_FullResizeImage_TintableSolidBackground" handleinput="false" layer="overlay">
+                    <Size><AbsPoint x="2" y="14" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parentBarBack" relativePoint="topleft"><AbsPoint x="193" y="-2" /></Anchor></Anchors>
+                    <TintColor r="165" g="155" b="120" a="1" />
+                </FullResizeImage>
+                <Label name="$parentValue" inherits="EA_Label_DefaultText_Small" font="font_default_text_small" textalign="right" wordwrap="false" handleinput="false">
+                    <Size><AbsPoint x="120" y="22" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft"><AbsPoint x="520" y="3" /></Anchor></Anchors>
+                    <Color r="210" g="210" b="210" />
+                </Label>
+                <Window name="$parentInputCatcher" handleinput="true" layer="overlay">
+                    <Size><AbsPoint x="660" y="26" /></Size>
+                    <Anchors><Anchor point="topleft" relativeTo="$parent" relativePoint="topleft" /></Anchors>
+                    <EventHandlers>
+                        <EventHandler event="OnRButtonUp" function="LiveEventLedger.LiveEventLedger_OnListRowRButtonUp" />
+                    </EventHandlers>
+                </Window>
+            </Windows>
+        </Button>
+    </Windows>
+</Interface>
